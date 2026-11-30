@@ -4,6 +4,7 @@
 
 - `.github/workflows/ios-ci.yml` runs for pushes and pull requests targeting `main`. It selects Xcode `26.4.1` on `macos-26`, resolves packages, and runs the unit and UI tests on an iPhone 17 simulator. It needs no signing credentials.
 - `.github/workflows/testflight.yml` runs for `v*` tags or manually from Actions. It validates the configured app, widget, and App Group identifiers, uses Xcode automatic signing and the Team API key for both archive and export, then uploads the IPA with `altool`.
+- `.github/workflows/screenshots.yml` runs manually. It runs `ScreenshotCaptureUITests` with `CAPTURE_SCREENSHOTS=1` (the test skips itself without it, so the CI run above is unaffected), exports the PNG attachments with `xcrun xcresulttool export attachments`, and uploads them as the `screenshots` artifact. With the `commit_screenshots` input on, it copies them into `docs/screenshots/` and commits them, which is what fills the README gallery. Use a freshly erased simulator: the onboarding screens only exist before the app has a grow.
 
 The project uses these identifiers, chosen from the repository owner and not yet confirmed registered or available with Apple:
 

@@ -7,7 +7,7 @@ Grow Companion is a native iOS/iPadOS app written in SwiftUI with SwiftData. Eve
 ## Contents
 
 - [Features](#features)
-- [Screenshots and demo](#screenshots-and-demo)
+- [Screenshots](#screenshots)
 - [Requirements](#requirements)
 - [Build and run](#build-and-run)
 - [Test](#test)
@@ -54,13 +54,87 @@ Grow Companion is a native iOS/iPadOS app written in SwiftUI with SwiftData. Eve
 
 **Accessibility and formatting.** The design's own type scale follows the iOS text-size setting, capped at 145%; charts carry disclosure tables of their values; VoiceOver labels are combined per row; numbers, dates and weights follow the chosen interface language.
 
-## Screenshots and demo
+## Screenshots
 
-No screenshots or demo builds are included in this repository, and it links to no hosted demo — which is consistent with a local-first app. Build and run it from Xcode to see it (see [Build and run](#build-and-run)).
+Every image below comes from the running app: [`ScreenshotCaptureUITests`](Grow%20CompanionUITests/ScreenshotCaptureUITests.swift) drives a debug build on an iPhone 17 simulator and photographs each screen, from a small demo grow seeded with `-seedScreenshotGrow`. Nothing here is a mockup.
+
+**The PNGs are not committed yet.** Run **Actions → Screenshots → Run workflow** with `commit_screenshots` on to capture them into `docs/screenshots/`; without that, download the workflow's `screenshots` artifact and copy the files in yourself. The file list, the command-line equivalent and the demo data are in [docs/screenshots](docs/screenshots/README.md). Captured in English at the default text size.
+
+**First run** — language first, then the age attestation, the state chosen by hand (no location permission or lookup), the rule summary with its confirm step, and the optional first plant.
+
+<p>
+  <img src="docs/screenshots/01-onboarding-language.png" width="230" alt="Onboarding: language">
+  <img src="docs/screenshots/02-onboarding-age.png" width="230" alt="Onboarding: age attestation">
+  <img src="docs/screenshots/03-onboarding-jurisdiction.png" width="230" alt="Onboarding: jurisdiction">
+</p>
+<p>
+  <img src="docs/screenshots/04-onboarding-rule-preview.png" width="230" alt="Onboarding: the state's limit">
+  <img src="docs/screenshots/05-onboarding-home.png" width="230" alt="Onboarding: residence">
+  <img src="docs/screenshots/06-onboarding-experience.png" width="230" alt="Onboarding: experience">
+</p>
+<p>
+  <img src="docs/screenshots/07-onboarding-rules.png" width="230" alt="Onboarding: rule summary">
+  <img src="docs/screenshots/08-onboarding-first-plant.png" width="230" alt="Onboarding: first plant">
+</p>
+
+**Home and the daily tools** — the compliance card with its counting note and history, Quick Log, the garden timeline, the grow calendar, the harvest forecast, the weekly recap and the calculators.
+
+<p>
+  <img src="docs/screenshots/09-home.png" width="230" alt="Home">
+  <img src="docs/screenshots/10-quick-log.png" width="230" alt="Quick Log">
+  <img src="docs/screenshots/11-garden-timeline.png" width="230" alt="Garden timeline">
+</p>
+<p>
+  <img src="docs/screenshots/12-grow-calendar.png" width="230" alt="Grow calendar">
+  <img src="docs/screenshots/28-harvest-calendar.png" width="230" alt="Harvest calendar">
+  <img src="docs/screenshots/29-weekly-recap.png" width="230" alt="Weekly recap">
+</p>
+<p>
+  <img src="docs/screenshots/30-grow-calculators.png" width="230" alt="Grow calculators">
+</p>
+
+**Rooms and plants** — the room dashboard (photoperiod, canopy, light distance, training screen, care sections) and one plant's whole record with its stage history.
+
+<p>
+  <img src="docs/screenshots/13-room-detail.png" width="230" alt="Room dashboard">
+  <img src="docs/screenshots/14-plant-detail.png" width="230" alt="Plant detail">
+</p>
+
+**Journal and strains** — the cultivation journal with its filters and search, the strain library, and a strain that sets the breeder's claim beside the grower's own finished cycles.
+
+<p>
+  <img src="docs/screenshots/15-journal.png" width="230" alt="Journal">
+  <img src="docs/screenshots/16-strains.png" width="230" alt="Strain library">
+  <img src="docs/screenshots/17-strain-detail.png" width="230" alt="Strain detail">
+</p>
+
+**Rules** — the bundled rule pack for the chosen jurisdiction, the live calculation, the saved history and the federal notice.
+
+<p>
+  <img src="docs/screenshots/18-rules.png" width="230" alt="Rules and compliance">
+</p>
+
+**Settings, data and privacy** — units, language, the widget setting, alerts, and every data control: education, notifications, app lock, sensors, backup, export and delete, sharing and the privacy boundary.
+
+<p>
+  <img src="docs/screenshots/19-settings.png" width="230" alt="Settings">
+  <img src="docs/screenshots/20-education-library.png" width="230" alt="Education library">
+  <img src="docs/screenshots/21-notification-settings.png" width="230" alt="Notification settings">
+</p>
+<p>
+  <img src="docs/screenshots/22-app-lock.png" width="230" alt="App lock">
+  <img src="docs/screenshots/23-room-sensors.png" width="230" alt="Room sensors">
+  <img src="docs/screenshots/24-backup.png" width="230" alt="Backup and restore">
+</p>
+<p>
+  <img src="docs/screenshots/25-export-and-delete.png" width="230" alt="Export and delete">
+  <img src="docs/screenshots/26-sharing.png" width="230" alt="Sharing">
+  <img src="docs/screenshots/27-privacy.png" width="230" alt="Privacy">
+</p>
 
 ## Requirements
 
-- macOS with **Xcode 26 or later** and the **iOS 26 SDK**. The deployment target is iOS 26.0 in every configuration; both GitHub Actions workflows pin Xcode **26.4.1** on a `macos-26` runner.
+- macOS with **Xcode 26 or later** and the **iOS 26 SDK**. The deployment target is iOS 26.0 in every configuration; every GitHub Actions workflow pins Xcode **26.4.1** on a `macos-26` runner.
 - An iPhone or iPad on iOS 26.0 or later, or an iOS 26 simulator runtime.
 - **No third-party dependencies.** All four targets declare no package products, there is no `Package.resolved`, and no CocoaPods or Carthage setup. Only Apple frameworks are used (SwiftUI, SwiftData, WidgetKit, AppIntents, CryptoKit, LocalAuthentication, CoreBluetooth, ARKit, UserNotifications, UIKit).
 - An Apple Developer team and provisioning for installing on a physical device or delivering to TestFlight. Simulator builds need no signing identity.
@@ -107,6 +181,8 @@ xcodebuild test \
   CODE_SIGNING_ALLOWED=NO
 ```
 
+The screenshot harness, `ScreenshotCaptureUITests`, lives in the same UI test target but skips itself unless `CAPTURE_SCREENSHOTS=1`, so this run never captures the gallery.
+
 Two suites are structural guards worth knowing about:
 
 - `PrivacyBoundaryTests` fails if `URLSession`, `CloudKit`, `CKContainer`, `CLLocationManager`, `CLGeocoder`, `import CoreLocation` or an `NSLocation…` key appears in the app, widget or `Info.plist`.
@@ -133,6 +209,7 @@ Release identifiers configured in the project:
 
 - **`.github/workflows/ios-ci.yml`** runs on pushes and pull requests to `main`: selects Xcode 26.4.1 on `macos-26`, caches and resolves package dependencies, then runs unit and UI tests on an iPhone 17 simulator with signing disabled. No credentials required.
 - **`.github/workflows/testflight.yml`** runs on `v*` tags or manually from Actions. It validates the configured app, widget and App Group identifiers against the project build settings and both entitlement files, archives with Xcode automatic signing using a Team App Store Connect API key, exports an IPA and uploads it with `xcrun altool`.
+- **`.github/workflows/screenshots.yml`** runs manually and only with your input: it runs the screenshot harness on an iPhone 17 simulator, exports the PNGs and uploads them as the `screenshots` artifact. With `commit_screenshots` on it also commits them to `docs/screenshots/`, which is what fills the gallery in this README.
 
 Add these **repository secrets**: `APPLE_TEAM_ID`, `APP_STORE_CONNECT_API_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_API_PRIVATE_KEY`.
 
@@ -174,8 +251,10 @@ Grow Companion/                 App target (SwiftUI + SwiftData)
   Resources/                    Localizable.xcstrings
 Grow CompanionWidgetExtension/  WidgetKit care-count widget
 Grow CompanionTests/            Swift Testing suites (34 files)
-Grow CompanionUITests/          Launch-level XCTest UI tests
+Grow CompanionUITests/          Launch-level UI tests and the screenshot harness
 docs/                           Product, privacy, feature and release documentation
+  screenshots/                  PNGs captured by the Screenshots workflow
+scripts/                        export-screenshots.py, used by that workflow
 ```
 
 Notable internals: the store is explicitly versioned (`CultivationSchemaV1`…`V7` with six lightweight additive migration stages, `CultivationMigrationPlan`), and `DataInventory` is the single model list that export, backup, restore, delete-all and the coverage tests all read.

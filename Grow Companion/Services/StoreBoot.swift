@@ -48,12 +48,19 @@ final class StoreBoot {
         let configuration = ModelConfiguration("GrowCompanion", schema: DataInventory.schema)
 
         do {
-            container = try ModelContainer(
+            let opened = try ModelContainer(
                 for: DataInventory.schema,
                 migrationPlan: CultivationMigrationPlan.self,
                 configurations: [configuration]
             )
+            container = opened
             failureMessage = nil
+
+            #if DEBUG
+            // Only with the screenshot harness's launch argument, and never when
+            // a grow already exists. See `ScreenshotSeed`.
+            ScreenshotSeed.seedIfRequested(in: ModelContext(opened))
+            #endif
         } catch {
             container = nil
             failureMessage = error.localizedDescription
