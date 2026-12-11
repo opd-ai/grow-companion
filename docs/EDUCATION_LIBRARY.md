@@ -93,8 +93,9 @@ lifted).
 
 ## Remaining work
 
-- The library has contextual entry points from Settings only. "Learn why" links
-  from rule and care cards are still not built.
+- "Learn why" links sit on the rule card (the compliance lesson) and the room's
+  environment card (the room-readings lesson). Other cards, such as feeding and
+  scouting, do not link to a lesson yet.
 - A translator review and a device pass at the largest Dynamic Type size remain
   worth doing for the lesson copy, as for the rest of the Spanish draft.
 - The review cadence is a build-time date. There is no remote content pack: a

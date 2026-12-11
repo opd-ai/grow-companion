@@ -97,6 +97,8 @@ struct RoomEnvironmentSection: View {
             PrimaryButton("Log a reading", systemImage: "plus") {
                 showingLog = true
             }
+
+            LearnWhyLink(lessonID: "pests-room-signals")
         }
         .growCard()
         .sheet(isPresented: $showingLog) {

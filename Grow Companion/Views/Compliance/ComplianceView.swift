@@ -89,6 +89,7 @@ struct ComplianceView: View {
 
                     snapshotCard(report: report)
                     RulesDetailView(rule: rule)
+                    LearnWhyLink(lessonID: "compliance-know-your-rule")
                 } else {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("No jurisdiction yet")

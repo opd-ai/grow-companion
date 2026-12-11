@@ -760,6 +760,7 @@
     "Exactly what the recipient may see" : { "localizations" : { "es" : { "stringUnit" : { "state" : "translated", "value" : "Exactamente lo que puede ver el destinatario" } } } },
     "Expiry" : { "localizations" : { "es" : { "stringUnit" : { "state" : "translated", "value" : "Caducidad" } } } },
     "Learn as you grow" : { "localizations" : { "es" : { "stringUnit" : { "state" : "translated", "value" : "Aprende mientras cultivas" } } } },
+    "Learn why" : { "localizations" : { "es" : { "stringUnit" : { "state" : "translated", "value" : "Entender el motivo" } } } },
     "No plant records were included." : { "localizations" : { "es" : { "stringUnit" : { "state" : "translated", "value" : "No se incluyó ningún registro de planta." } } } },
     "No room records were included." : { "localizations" : { "es" : { "stringUnit" : { "state" : "translated", "value" : "No se incluyó ningún registro de sala." } } } },
     "Open shared grow" : { "localizations" : { "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir el cultivo compartido" } } } },
