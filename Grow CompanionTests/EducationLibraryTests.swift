@@ -142,6 +142,13 @@ struct EducationProgressTests {
         #expect(progress.allRead(in: lessons))
     }
 
+    /// The "Learn why" links name their lesson by id; a typo would hide the link.
+    @Test func learnWhyLinksResolveToALesson() {
+        for id in ["compliance-know-your-rule", "pests-room-signals"] {
+            #expect(EducationLibrary.lesson(withID: id) != nil, "No lesson named \(id)")
+        }
+    }
+
     @Test func readingProgressIsClearedByDeleteAll() {
         #expect(SettingsKey.all.contains(SettingsKey.educationCompletedLessons))
         #expect(SettingsKey.all.contains(SettingsKey.educationLessonReadAt))
